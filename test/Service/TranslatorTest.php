@@ -25,9 +25,9 @@ class TranslatorTest extends TestCase
      */
     public function testTranslate(): void
     {
-        $adapter = $this->createMock(AbstractAdapter::class);
-        $cache = $this->createMock(CacheInterface::class);
-        $textHasher = $this->createMock(TextHasher::class);
+        $adapter = $this->createStub(AbstractAdapter::class);
+        $cache = $this->createStub(CacheInterface::class);
+        $textHasher = $this->createStub(TextHasher::class);
         $textHasher->method('hash')->willReturnCallback(fn(string $text, TranslationParameter $parameter) => $text);
         $parameter = new TranslationParameter('en', 'de', Format::TEXT);
 
@@ -41,7 +41,7 @@ class TranslatorTest extends TestCase
             if (isset($cacheValues[$key])) {
                 return $cacheValues[$key];
             }
-            $item = $this->createMock(ItemInterface::class);
+            $item = $this->createStub(ItemInterface::class);
             return $callback($item);
         });
 
@@ -73,8 +73,9 @@ class TranslatorTest extends TestCase
     public function testAllCached(): void
     {
         $adapter = $this->createMock(AbstractAdapter::class);
-        $cache = $this->createMock(CacheInterface::class);
-        $textHasher = $this->createMock(TextHasher::class);
+        $adapter->expects($this->never())->method('translate');
+        $cache = $this->createStub(CacheInterface::class);
+        $textHasher = $this->createStub(TextHasher::class);
         $textHasher->method('hash')->willReturnCallback(fn(string $text, TranslationParameter $parameter) => $text);
         $parameter = new TranslationParameter('en', 'de', Format::TEXT);
 
@@ -88,7 +89,7 @@ class TranslatorTest extends TestCase
             if (isset($cacheValues[$key])) {
                 return $cacheValues[$key];
             }
-            $item = $this->createMock(ItemInterface::class);
+            $item = $this->createStub(ItemInterface::class);
             return $callback($item);
         });
 
@@ -103,6 +104,5 @@ class TranslatorTest extends TestCase
         $expected = ['Computer', 'Wasser', 'Buch'];
 
         $this->assertEquals($expected, $translation, 'Unexpected translation');
-        $adapter->expects($this->never())->method('translate');
     }
 }
