@@ -4,7 +4,6 @@
 		colors="true"
 		bootstrap="vendor/autoload.php"
 		executionOrder="random"
-		cacheResultFile="var/cache/.phpunit.result.cache"
 		cacheDirectory="var/cache/.phpunit.cache"
 		displayDetailsOnTestsThatTriggerDeprecations="true"
 		displayDetailsOnTestsThatTriggerErrors="true"

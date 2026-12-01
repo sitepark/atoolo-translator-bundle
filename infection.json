@@ -9,9 +9,6 @@
 		"text": "var/log/infection.log"
 	},
 	"tmpDir": "var/cache",
-	"phpUnit": {
-		"customPath": "./tools/phpunit.phar"
-	},
 	"mutators": {
 		"@default": true
 	}

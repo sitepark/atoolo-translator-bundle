@@ -6,6 +6,5 @@ composer.lock
 !var/cache/.gitkeep
 /var/log/*
 !var/log/.gitkeep
-/tools
 .phpactor.json
 *.swp

@@ -24,7 +24,8 @@ class DeeplAdapterTest extends TestCase
     public function testTranslate(): void
     {
         $translator = $this->createMock(Translator::class);
-        $translator->method('translateText')
+        $translator->expects($this->once())
+            ->method('translateText')
             ->with(
                 ['test'],
                 'en-us',
